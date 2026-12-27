@@ -1,7 +1,7 @@
 // One named check per behaviour. Each opens its own page and all of them run, so one failure hides nothing.
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
-import {readFileSync,mkdirSync,existsSync,statSync} from 'node:fs'
+import {readFileSync,readdirSync,mkdirSync,statSync} from 'node:fs'
 import {freemem} from 'node:os'
 import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
@@ -42,13 +42,16 @@ async function lab(p,first,second=''){
 }
 // The web version, as a static host serves it. onEngine decides what happens to each database file.
 async function host(onEngine,use){
+  // Only files the build wrote, whatever the request asks for.
+  const files=new Map(readdirSync('site').map(f=>['/'+f,readFileSync('site/'+f)]))
+  files.set('/',files.get('/index.html'))
   const server=createServer(async(req,res)=>{
-    const name=req.url==='/'?'index.html':req.url.slice(1), found=existsSync('site/'+name)
+    const name=req.url.slice(1), found=files.get(req.url)
     const verdict=name.endsWith('.bin')&&await onEngine(name,res)
     if(verdict==='held')return
     if(verdict)return res.writeHead(503).end()
-    res.writeHead(found?200:404,{'content-type':name.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream'})
-    res.end(found?readFileSync('site/'+name):'')
+    res.writeHead(found?200:404,{'content-type':req.url==='/'?'text/html; charset=utf-8':'application/octet-stream'})
+    res.end(found)
   })
   await new Promise(r=>server.listen(0,'127.0.0.1',r))
   try{await use(`http://127.0.0.1:${server.address().port}/`)}finally{server.closeAllConnections();server.close()}
