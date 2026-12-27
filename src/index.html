@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<!--SHARE-->
+<title>Beat the Planner · A Postgres game</title>
+<meta name="description" content="Eight rounds of picking database indexes against a real PostgreSQL that runs in your browser. In the last one, beat its query planner.">
+<meta name="theme-color" content="#a9dcf0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300684a'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath fill='%23fff' d='M13 7h6v10h6l-9 9-9-9h6z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#00684a"/><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" stroke-width="2"/><path fill="#fff" d="M13 7h6v10h6l-9 9-9-9h6z"/></svg>Beat the Planner</div>
+  <section class="hud sign" aria-label="Game progress">
+    <span id="round"></span><div id="progress" aria-hidden="true"></div><span id="score"></span>
+  </section>
+  <button class="help" id="help">How to play</button>
+</header>
+<main>
+  <section id="game" aria-label="Index challenge"></section>
+  <div id="messages" role="status"></div>
+</main>
+<div class="road" aria-hidden="true">
+  <svg class="hills" viewBox="0 0 1366 120" preserveAspectRatio="none"><path fill="#7fc0a0" d="M0 80Q230-20 440 45T880 25t486 38v57H0z"/><path fill="#8cc152" d="M0 105q300-50 640-15t726-22v52H0z"/></svg>
+  <svg class="tar" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#8cc152" d="M0 0h100v100H0z"/><path fill="#444a50" d="M22 0h56l32 100H-10z"/><path fill="#fff" d="M22 0h.7L-8 100h-2zM77.3 0h.7l32 100h-2zM40.4 5h.5l-1.6 15h-.7zM38 28h.8l-2 18H36zM35 56h1.1l-3 26h-1.5zM59.1 5h.5l1.8 15h-.7zM61.2 28h.8l2 18h-.8zM63.9 56H65l3.400 26h-1.5z"/></svg>
+  <svg class="taxi" viewBox="0 0 150 112"><path fill="#14171a" d="M12 104h26v8H12zM112 104h26v8h-26z"/><path fill="#f2b705" d="M36 12h78l16 38H20z"/><path fill="#243642" d="M42 18h66l11 30H31z"/><path fill="#3e5a6b" d="M42 18h30L52 48H31z"/><rect x="55" width="40" height="13" rx="3" fill="#fff"/><text x="75" y="10.400" font-size="10.500">TAXI</text><path fill="#ffcf1f" d="M14 48h122q8 0 9 9l3 36q0 11-9 11H11q-9 0-9-11l3-36q1-9 9-9z"/><path fill="#e0a800" d="M3 82h144v7H3z"/><path fill="#d7263d" d="M8 58h25v15H8zM117 58h25v15h-25z"/><rect x="50" y="60" width="50" height="19" rx="3" fill="#fff"/><text x="75" y="74" font-size="13">PG 19</text><path fill="#2b3034" d="M4 92h142v7H4z"/></svg>
+</div>
+<footer>
+  <span id="db" role="status">Loading Postgres, about ENGINE_SIZE MB…</span>
+  <button id="about">How scoring works</button>
+  <p>Made by Taha Ghula. PostgreSQL runs in your browser, on 50,000 made-up trips. <a href="https://github.com/tahaghula/beat-the-planner">Source code</a></p>
+</footer>
+<dialog closedby="any" aria-labelledby="dialogTitle">
+  <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+  <div id="info"></div>
+</dialog>
+<template id="licenses"><pre tabindex="0" aria-label="License text">LICENSE_TEXT</pre></template>
+<script>/*SCRIPT*/</script>
+<script id="assets" type="application/json">ENGINE_FILES</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "beat-the-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser game about PostgreSQL indexes, played against a real PostgreSQL.",
+  "license": "MIT",
+  "author": "Taha Ghula",
+  "homepage": "https://tahaghula.github.io/beat-the-planner/",
+  "repository": "github:tahaghula/beat-the-planner",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/run.mjs",
+    "docs": "node scripts/check-docs.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+.cache/
+site/
+Beat the Planner.html
+.env
+*.log
